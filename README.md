@@ -8,39 +8,78 @@ A simple Python helper script ([`arrest_bootloop.py`](arrest_bootloop.py)) to st
 
 ## Before You Start (Requirements)
 
-1. **Python 3** installed on your computer.
-   - Check by running: `python3 --version` (on Windows, `python --version` if `python3` is not found).
+1. **Python 3** installed on your computer (Windows or Linux).
 2. **Helper script:** Make sure `poc r7 root cs sudo_patched.py` is placed in the **same folder** as `arrest_bootloop.py`.
 3. **ODU Serial Number:** Find the serial number printed on the sticker of your Nokia ODU (for example: `ANKODA3F00037785`).
 4. **LAN Connection:** Connect your computer directly to the ODU / router via Ethernet cable so `192.168.0.1` is reachable.
 
 ---
 
-## Step-by-Step Guide for Beginners
+## Setup Guide (Windows & Linux)
 
-### Step 1: Download this repository
-Open your terminal (or Command Prompt / PowerShell on Windows) and run:
-```bash
-git clone https://github.com/dc-voltage/nokia-311nk-loop.git
-cd nokia-311nk-loop
-```
-*(Or click **Code -> Download ZIP** on GitHub, extract it, and open a terminal inside that folder.)*
+### On Windows (Windows 10 / 11)
 
-### Step 2: Copy `poc r7 root cs sudo_patched.py` into this folder
-Make sure both files are in the same directory:
-```text
-nokia-311nk-loop/
-├── arrest_bootloop.py
-└── poc r7 root cs sudo_patched.py
-```
+1. **Install Python 3:**
+   - Download Python 3 from [python.org/downloads](https://www.python.org/downloads/).
+   - **Important:** During installation, check the box **"Add python.exe to PATH"** before clicking **Install Now**.
+2. **Download this repo:**
+   - Click the green **Code** button on GitHub -> **Download ZIP** -> right-click the ZIP -> **Extract All...**
+   - *(Or if Git is installed: `git clone https://github.com/dc-voltage/nokia-311nk-loop.git`)*
+3. **Copy the helper script:**
+   - Put `poc r7 root cs sudo_patched.py` inside the extracted `nokia-311nk-loop` folder.
+4. **Connect Ethernet & check IP:**
+   - Plug the Ethernet cable between your PC and the ODU.
+   - Make sure your PC gets a `192.168.0.x` IP (or set a static IP in **Control Panel -> Network and Internet -> Network Connections -> Ethernet -> Properties -> IPv4**, e.g. IP: `192.168.0.10`, Subnet: `255.255.255.0`, Gateway: `192.168.0.1`).
+5. **Open Terminal / PowerShell inside the folder:**
+   - Open the `nokia-311nk-loop` folder in File Explorer, click the address bar, type `cmd` (or `powershell`), and press **Enter**.
+6. **Verify Python works:**
+   ```bat
+   python --version
+   ```
 
-### Step 3: Run the script
+---
+
+### On Linux (Ubuntu / Debian / etc.)
+
+1. **Install Python 3 & Git (if not already installed):**
+   ```bash
+   sudo apt update && sudo apt install -y python3 git
+   ```
+2. **Download this repo:**
+   ```bash
+   git clone https://github.com/dc-voltage/nokia-311nk-loop.git
+   cd nokia-311nk-loop
+   ```
+3. **Copy the helper script:**
+   - Place `poc r7 root cs sudo_patched.py` inside the `nokia-311nk-loop` folder:
+     ```text
+     nokia-311nk-loop/
+     ├── arrest_bootloop.py
+     └── poc r7 root cs sudo_patched.py
+     ```
+4. **Connect Ethernet & check IP:**
+   - Connect the Ethernet cable to your ODU.
+   - If DHCP doesn't assign an IP while the ODU is bootlooping, set a manual IPv4 address on your Ethernet interface (e.g., `192.168.0.10/24` via Network Settings or `nmcli`).
+5. **Verify Python works:**
+   ```bash
+   python3 --version
+   ```
+
+---
+
+## How to Run the Script
+
+> **Note:** On **Windows**, use `python` instead of `python3` if `python3` is not recognized.
 
 You can run it in **any** of these ways:
 
 - **Option A — Pass your ODU Serial Number directly (easiest):**
   ```bash
+  # Linux
   python3 arrest_bootloop.py YOUR_ODU_SERIAL
+
+  # Windows
+  python arrest_bootloop.py YOUR_ODU_SERIAL
   ```
   Example:
   ```bash
